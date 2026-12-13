@@ -15,16 +15,20 @@
   --text: #0f172a;
   --muted: #475569;
   --shadow: 0 8px 24px rgba(15, 118, 110, 0.07);
+  --container-max: 760px;
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
 body {
+  width: 100%;
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
   display: flex;
@@ -33,14 +37,15 @@ body {
   color: var(--text);
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.5;
+  overscroll-behavior: none;
 }
 
 /* Top Navbar */
 .navbar-wrap {
   flex-shrink: 0;
   width: 100%;
-  max-width: 740px;
-  margin: 14px auto 0 auto;
+  max-width: var(--container-max);
+  margin: max(12px, env(safe-area-inset-top)) auto 0 auto;
   padding: 0 16px;
 }
 
@@ -48,18 +53,19 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 12px 18px;
+  padding: 11px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   box-shadow: var(--shadow);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
+  min-width: 0;
 }
 
 .brand-logo {
@@ -74,22 +80,33 @@ body {
   flex-shrink: 0;
 }
 
+.brand-text {
+  min-width: 0;
+}
+
 .brand-title {
   font-size: 1rem;
   font-weight: 700;
   color: var(--text);
   line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand-sub {
   font-size: 0.74rem;
   color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .status-pill {
@@ -101,7 +118,7 @@ body {
   color: var(--emerald-dark);
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 5px 11px;
+  padding: 5px 10px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -124,9 +141,9 @@ body {
   background: var(--surface-soft);
   border: 1px solid var(--border-strong);
   color: var(--teal);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -143,15 +160,16 @@ body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   scroll-behavior: smooth;
   position: relative;
   width: 100%;
-  max-width: 740px;
-  margin: 14px auto 0 auto;
+  max-width: var(--container-max);
+  margin: 12px auto 0 auto;
   padding: 4px 16px 24px 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 /* Welcome Hero */
@@ -159,13 +177,13 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 22px 20px;
+  padding: 20px 18px;
   text-align: center;
   box-shadow: var(--shadow);
 }
 
 .hero-card h2 {
-  font-size: 1.24rem;
+  font-size: clamp(1.08rem, 2.5vw, 1.28rem);
   font-weight: 700;
   color: var(--text);
   margin-bottom: 6px;
@@ -173,11 +191,11 @@ body {
 
 /* Boxless Sequential Help Line */
 .help-rotator {
-  height: 28px;
+  min-height: 36px;
   position: relative;
   overflow: hidden;
   max-width: 560px;
-  margin: 0 auto 16px auto;
+  margin: 0 auto 14px auto;
 }
 
 .help-line {
@@ -186,7 +204,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.86rem;
+  padding: 0 6px;
+  font-size: clamp(0.78rem, 2vw, 0.86rem);
   font-weight: 500;
   color: var(--teal);
   opacity: 0;
@@ -209,27 +228,22 @@ body {
 /* Quick Prompt Grid */
 .prompts-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-@media (max-width: 620px) {
-  .prompts-grid {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .prompt-chip {
   background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 11px 14px;
+  padding: 11px 13px;
   font-size: 0.83rem;
   font-weight: 500;
   color: var(--teal);
   cursor: pointer;
   transition: all 0.2s ease;
   text-align: left;
+  width: 100%;
 }
 
 .prompt-chip:hover {
@@ -245,25 +259,25 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 11px 16px;
+  padding: 11px 14px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   box-shadow: var(--shadow);
   overflow: hidden;
 }
 
 .doctor-stage {
-  width: 78px;
-  height: 52px;
+  width: 72px;
+  height: 50px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
 }
 
 .doctor-3d {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 14px;
   background: linear-gradient(145deg, #ffffff 0%, #ccfbf1 100%);
   border: 1.5px solid #34d399;
@@ -276,12 +290,13 @@ body {
 
 @keyframes doctorMove {
   0%, 100% { transform: translateX(0px) translateY(0px) rotate(-2deg); }
-  50% { transform: translateX(22px) translateY(-4px) rotate(2deg); }
+  50% { transform: translateX(18px) translateY(-3px) rotate(2deg); }
 }
 
 .doctor-guide-copy {
   flex: 1;
-  height: 36px;
+  min-width: 0;
+  height: 40px;
   position: relative;
   overflow: hidden;
 }
@@ -291,7 +306,7 @@ body {
   inset: 0;
   display: flex;
   align-items: center;
-  font-size: 0.81rem;
+  font-size: clamp(0.76rem, 2vw, 0.82rem);
   font-weight: 600;
   color: var(--emerald-dark);
   opacity: 0;
@@ -323,15 +338,15 @@ body {
   gap: 12px;
 }
 
-/* Latest turn occupies viewport height so user question pins at top while answer fills downward */
 .turn-group:last-child {
-  min-height: calc(100dvh - 245px);
+  min-height: calc(100dvh - 235px);
 }
 
 .msg-row {
   display: flex;
   gap: 10px;
   align-items: flex-start;
+  width: 100%;
 }
 
 .msg-row.user {
@@ -339,14 +354,14 @@ body {
 }
 
 .msg-avatar {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 10px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
 }
 
@@ -362,13 +377,14 @@ body {
 }
 
 .msg-bubble {
-  max-width: 82%;
-  padding: 12px 16px;
+  max-width: min(82%, 600px);
+  padding: 12px 15px;
   border-radius: 16px;
-  font-size: 0.89rem;
+  font-size: 0.9rem;
   color: var(--text);
   white-space: pre-wrap;
   word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .msg-row.user .msg-bubble {
@@ -401,22 +417,22 @@ body {
   background: rgba(248, 250, 252, 0.96);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
-  padding: 12px 16px 14px 16px;
+  padding: 10px 16px max(12px, env(safe-area-inset-bottom)) 16px;
 }
 
 .dock-inner {
-  max-width: 740px;
+  max-width: var(--container-max);
   margin: 0 auto;
 }
 
 .input-box {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: var(--surface);
   border: 1.5px solid var(--border-strong);
   border-radius: 999px;
-  padding: 6px 8px 6px 18px;
+  padding: 5px 7px 5px 16px;
   box-shadow: 0 4px 16px rgba(15, 118, 110, 0.07);
 }
 
@@ -425,22 +441,26 @@ body {
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
 }
 
+/* 16px font-size prevents mobile browsers from zooming in on input focus */
 .input-box input {
   flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
   background: transparent;
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 16px;
 }
 
 .input-box input::placeholder {
   color: #64748b;
+  font-size: 0.88rem;
 }
 
 .send-btn {
   width: 38px;
   height: 38px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: none;
   background: linear-gradient(135deg, var(--teal-mid), var(--emerald));
@@ -464,7 +484,43 @@ body {
 
 .disclaimer-line {
   text-align: center;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--muted);
-  margin-top: 8px;
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+/* Mobile & Narrow Screen Breakpoint */
+@media (max-width: 640px) {
+  .navbar-wrap,
+  .main-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .navbar {
+    padding: 10px 12px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .prompts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-stage {
+    width: 62px;
+  }
+
+  .msg-bubble {
+    max-width: 86%;
+    font-size: 0.88rem;
+  }
+
+  .dock-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
 }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MediPulse AI — Clinical Assistant</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
@@ -16,14 +16,14 @@
             <path d="M12 4V20M4 12H20" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
           </svg>
         </div>
-        <div>
+        <div class="brand-text">
           <h1 class="brand-title">MediPulse AI</h1>
           <p class="brand-sub">Diabetes &amp; Blood Pressure Clinical Assistant</p>
         </div>
       </div>
 
       <div class="nav-actions">
-        <button id="resetBtn" class="reset-btn" type="button">+ New Consultation</button>
+        <button id="resetBtn" class="reset-btn" type="button">+ New Chat</button>
         <div class="status-pill">
           <span class="status-dot"></span>
           <span>ONLINE</span>
@@ -67,7 +67,7 @@
     <section id="doctorGuide" class="doctor-guide">
       <div class="doctor-stage">
         <div class="doctor-3d" aria-hidden="true">
-          <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
             <defs>
               <linearGradient id="drCoat" x1="14" y1="30" x2="50" y2="58" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#ffffff" />
@@ -109,7 +109,7 @@
         <input
           id="queryInput"
           type="text"
-          placeholder="Ask MediPulse AI about Diabetes or Blood Pressure..."
+          placeholder="Ask MediPulse AI about Diabetes or BP..."
           autocomplete="off"
           required
         />
