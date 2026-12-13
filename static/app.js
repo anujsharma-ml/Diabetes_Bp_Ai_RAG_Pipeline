@@ -19,6 +19,12 @@ const resetBtn = document.getElementById("resetBtn");
 const history = [];
 let isStreaming = false;
 
+function cleanDisplayText(text) {
+  return (text || "")
+    .replace(/\*\*/g, "")
+    .replace(/^\s*\/\/\s*/gm, "");
+}
+
 function createMessageRow(role, text, isError = false) {
   const row = document.createElement("div");
   row.className = `msg-row ${role}`;
@@ -58,7 +64,6 @@ function createTurn(userText, initialAssistantText) {
   turnGroup.appendChild(assistantMsg.row);
   chatStream.appendChild(turnGroup);
 
-  // Pin the new question at the top of the viewport (ChatGPT-style upward shift)
   requestAnimationFrame(() => {
     mainWrap.scrollTo({
       top: turnGroup.offsetTop - 8,
@@ -115,15 +120,17 @@ async function sendQuery(rawText) {
         const { value, done } = await reader.read();
         if (done) break;
         fullReply += decoder.decode(value, { stream: true });
-        assistantBubble.textContent = fullReply;
+        assistantBubble.textContent = cleanDisplayText(fullReply);
       }
 
-      const finalReply = fullReply.trim() || "No clinical response returned.";
+      const finalReply =
+        cleanDisplayText(fullReply).trim() || "No clinical response returned.";
       assistantBubble.textContent = finalReply;
       history.push({ role: "assistant", content: finalReply });
     } else {
       const data = await response.json();
-      const reply = (data.answer || data.response || JSON.stringify(data)).trim();
+      const rawReply = (data.answer || data.response || JSON.stringify(data)).trim();
+      const reply = cleanDisplayText(rawReply).trim();
       assistantBubble.textContent = reply;
       history.push({ role: "assistant", content: reply });
     }
