@@ -1,28 +1,12 @@
+FROM python:3.11-slim
 
-# -------python installation for our containor --------
+WORKDIR /app
 
-FROM python:3.10-slim   
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# --------creating WORKDIR app on that containor --------
+COPY . /app
 
-WORKDIR /app       
-
-#--------copy requirements txt to our workdir app----------
-
-COPY requirements.txt . 
-
-# -----installing all package from requirements file ------
-
-RUN pip install --no-cache-dir -r requirements.txt   
-
-# ------- copy the 3 files from our local system ----------
-
-COPY backend.py rag_core.py config.py prompt.py ./   
-
-#-------- Transffering the data file of local system into workdir data folder -------
-
-COPY data/ ./data/
-
-# -------- all command to run backend ----------
+EXPOSE 8000
 
 CMD ["sh", "-c", "uvicorn backend:app --host 0.0.0.0 --port ${PORT:-8000}"]

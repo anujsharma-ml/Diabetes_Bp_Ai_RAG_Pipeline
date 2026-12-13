@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediPulse AI — Clinical Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Top Clinical Navbar -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 4V20M4 12H20" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">MediPulse AI</h1>
+          <p class="brand-sub">Diabetes &amp; Blood Pressure Clinical Assistant</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="resetBtn" class="reset-btn" type="button">+ New Consultation</button>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>ONLINE</span>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="main-wrap">
+    <!-- Welcome Hero -->
+    <section id="heroSection" class="hero-card">
+      <h2>How MediPulse AI Helps You</h2>
+
+      <!-- Sequential Boxless Help Lines -->
+      <div class="help-rotator" aria-live="polite">
+        <div class="help-line">Understand HbA1c, fasting &amp; post-meal blood sugar ranges</div>
+        <div class="help-line">Check standard blood pressure &amp; hypertension guidelines</div>
+        <div class="help-line">Get clear answers on diabetes &amp; BP diet and lifestyle habits</div>
+        <div class="help-line">Explore evidence-based clinical &amp; ICMR care guidance</div>
+      </div>
+
+      <!-- Quick Start Prompts -->
+      <div class="prompts-grid">
+        <button class="prompt-chip" type="button" data-q="Explain HbA1c threshold ranges">
+          Explain HbA1c threshold ranges
+        </button>
+        <button class="prompt-chip" type="button" data-q="What are the standard blood pressure guidelines?">
+          Standard blood pressure guidelines
+        </button>
+        <button class="prompt-chip" type="button" data-q="Give me evidence-based diabetic nutrition tips">
+          Evidence-based diabetic nutrition
+        </button>
+        <button class="prompt-chip" type="button" data-q="What lifestyle changes help manage hypertension?">
+          Hypertension lifestyle modifications
+        </button>
+      </div>
+    </section>
+
+    <!-- Moving 3D-Style Doctor AI Patient Guide -->
+    <section id="doctorGuide" class="doctor-guide">
+      <div class="doctor-stage">
+        <div class="doctor-3d" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="drCoat" x1="14" y1="30" x2="50" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+              <linearGradient id="drHead" x1="20" y1="8" x2="44" y2="30" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#34d399" />
+                <stop offset="100%" stop-color="#0f766e" />
+              </linearGradient>
+            </defs>
+            <line x1="32" y1="4" x2="32" y2="10" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="32" cy="4" r="3" fill="#10b981" />
+            <rect x="20" y="10" width="24" height="20" rx="9" fill="url(#drHead)" />
+            <circle cx="27.5" cy="19.5" r="2.3" fill="#ffffff" />
+            <circle cx="36.5" cy="19.5" r="2.3" fill="#ffffff" />
+            <path d="M27.5 24.5C29.5 26.2 34.5 26.2 36.5 24.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+            <path d="M14 56C14 41 21.5 33 32 33C42.5 33 50 41 50 56H14Z" fill="url(#drCoat)" stroke="#cbd5e1" stroke-width="1.5" />
+            <path d="M25 35V43C25 46.8 28.1 50 32 50C35.9 50 39 46.8 39 43V35" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="32" cy="52" r="3" fill="#10b981" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="doctor-guide-copy">
+        <div class="doctor-tip">Patient Guide: Share your fasting/post-meal sugar or BP reading to check target ranges.</div>
+        <div class="doctor-tip">Patient Guide: Ask about balanced meals, daily walks, or ICMR care recommendations.</div>
+        <div class="doctor-tip">Patient Guide: Tap a topic above or type your health question in the box below.</div>
+      </div>
+    </section>
+
+    <!-- Chat Conversation Stream -->
+    <section id="chatStream" class="chat-stream" aria-live="polite"></section>
+  </main>
+
+  <!-- Bottom Input Dock -->
+  <div class="dock-wrap">
+    <div class="dock-inner">
+      <form id="chatForm" class="input-box">
+        <input
+          id="queryInput"
+          type="text"
+          placeholder="Ask MediPulse AI about Diabetes or Blood Pressure..."
+          autocomplete="off"
+          required
+        />
+        <button id="sendBtn" class="send-btn" type="submit" aria-label="Send message">&#8593;</button>
+      </form>
+      <p class="disclaimer-line">
+        MediPulse AI provides clinical information support and is not a substitute for professional medical diagnosis.
+      </p>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
