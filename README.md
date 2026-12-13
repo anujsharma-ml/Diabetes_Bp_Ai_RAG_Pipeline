@@ -1,6 +1,6 @@
 # MediPulse AI | Clinical Intelligence Assistant
 
-> **Live Application Gateway:** [Launch MediPulse AI Web App](https://diabetesbpairagpipeline-egnh5crjjtbher5eczhmwx.streamlit.app/)
+> **Live Application Gateway:** [Launch MediPulse AI Web App](https://diabetes-bp-ai-rag-pipeline-h96v.onrender.com/)
 
 ---
 
